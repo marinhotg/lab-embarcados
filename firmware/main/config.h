@@ -23,8 +23,11 @@
 #define SONAR_LEFT             2
 #define SONAR_RIGHT            3
 
-#define PIN_SONAR_TRIGGERS     { 14,  4,  5, 23 }
-#define PIN_SONAR_ECHOS        { 18, 19, 36, 39 }
+/* Order front, rear, left, right. The sonar harness is mounted turned 180
+ * degrees from its wiring, so each sensor reads the pins wired for the
+ * opposite face. */
+#define PIN_SONAR_TRIGGERS     {  4, 14, 23,  5 }
+#define PIN_SONAR_ECHOS        { 19, 18, 39, 36 }
 
 /* Rover frame: x forward, y left, angles counter-clockwise.
  * Mirrored in client/map_client.py. */
